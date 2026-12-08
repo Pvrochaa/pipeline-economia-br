@@ -1,4 +1,4 @@
-﻿# Pipeline de Dados Econômicos do Brasil
+# Pipeline de Dados Econômicos do Brasil
 
 Pipeline de engenharia de dados que coleta indicadores econômicos (Selic, IPCA, dólar)
 de APIs públicas, organiza em um banco analítico e disponibiliza para análise.
@@ -21,12 +21,39 @@ transformação, testes, automação e visualização.
 - [x] Fase 2: Extração da API do Banco Central
 - [x] Fase 3: Banco de dados e SQL
 - [x] Fase 4: Transformação com dbt
-- [ ] Fase 5: Automação e testes
+- [ ] Fase 5: Automação e testes (feito: comando único e testes; falta: GitHub Actions)
 - [ ] Fase 6: Dashboard e documentação
+
+## Como rodar
+```bash
+python -m venv .venv
+.venv\Scriptsctivate          # Windows
+pip install -r requirements.txt
+
+python src/pipeline.py          # extrai -> carrega no DuckDB -> transforma com dbt
+python src/consultas.py         # exemplos de consultas SQL
+pytest                          # testes automatizados
+```
+
+## Como funciona
+```
+API do Banco Central (SGS)
+        |  src/extrair.py
+        v
+data/raw/*.csv                  dados brutos
+        |  src/carregar.py
+        v
+DuckDB: schema raw              tabelas brutas
+        |  dbt (dbt/models)
+        v
+staging (views) -> marts        indicadores_mensais: Selic, IPCA e dólar por mês
+```
 
 ## Estrutura
 ```
-src/        código do pipeline
+src/        código do pipeline (extrair, carregar, pipeline, consultas)
+dbt/        modelos SQL e testes de qualidade de dados
+tests/      testes automatizados em Python
 data/raw/   dados brutos baixados das APIs
 docs/       diagramas e documentação
 ```
