@@ -4,6 +4,7 @@ Uso:  streamlit run src/dashboard.py
 Lê a tabela final do dbt (main_marts.indicadores_mensais) no DuckDB.
 """
 
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -15,6 +16,28 @@ import streamlit as st
 BANCO = Path(__file__).resolve().parent.parent / "data" / "economia.duckdb"
 
 st.set_page_config(page_title="Economia BR", page_icon="📈", layout="wide")
+
+
+UM_DIA = 24 * 60 * 60
+
+
+@st.cache_resource(ttl=UM_DIA, show_spinner="Atualizando dados do Banco Central...")
+def garantir_banco() -> None:
+    """Monta o banco rodando o pipeline se ele não existir ou tiver mais de 1 dia.
+
+    Em um servidor novo (como o Streamlit Cloud) o banco não existe, pois não
+    vai para o GitHub; então o próprio dashboard o cria na primeira visita.
+    """
+    if BANCO.exists() and time.time() - BANCO.stat().st_mtime < UM_DIA:
+        return
+    try:
+        import pipeline
+
+        pipeline.main()
+    except Exception as erro:  # sem internet, API fora do ar etc.
+        if not BANCO.exists():
+            raise
+        st.warning(f"Não consegui atualizar os dados ({erro}). Mostrando os últimos disponíveis.")
 
 
 @st.cache_data
@@ -48,9 +71,7 @@ def grafico_linha(df: pd.DataFrame, coluna: str, titulo: str, cor: str) -> alt.C
 st.title("📈 Indicadores econômicos do Brasil")
 st.caption("Fonte: Banco Central do Brasil (SGS) · pipeline com Python, DuckDB e dbt")
 
-if not BANCO.exists():
-    st.error("Banco não encontrado. Rode antes: `python src/pipeline.py`")
-    st.stop()
+garantir_banco()
 
 dados = carregar_dados(BANCO.stat().st_mtime)
 
