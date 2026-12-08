@@ -87,8 +87,9 @@ g2.altair_chart(grafico_linha(df, "ipca_mensal", "IPCA mensal (%)", "#d62728"), 
 g3.altair_chart(grafico_linha(df, "dolar_medio", "Dólar médio (R$)", "#2ca02c"), width="stretch")
 
 with st.expander("Ver tabela de dados"):
+    tabela = df.assign(mes_ref=df["mes_ref"].dt.strftime("%m/%Y"))
     st.dataframe(
-        df.rename(
+        tabela.rename(
             columns={
                 "mes_ref": "Mês",
                 "selic_fim_mes": "Selic (% a.a.)",
