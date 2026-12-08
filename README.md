@@ -18,8 +18,8 @@ transformação, testes, automação e visualização.
 
 ## Roadmap
 - [x] Fase 1: Fundação (repositório e ambiente)
-- [ ] Fase 2: Extração da API do Banco Central
-- [ ] Fase 3: Banco de dados e SQL
+- [x] Fase 2: Extração da API do Banco Central
+- [x] Fase 3: Banco de dados e SQL
 - [ ] Fase 4: Transformação com dbt
 - [ ] Fase 5: Automação e testes
 - [ ] Fase 6: Dashboard e documentação
