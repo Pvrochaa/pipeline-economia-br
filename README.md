@@ -5,6 +5,8 @@ de APIs públicas, organiza em um banco analítico e disponibiliza para análise
 
 > Projeto em construção, feito como estudo e portfólio.
 
+![Dashboard com Selic, IPCA e dólar](docs/dashboard.png)
+
 ## Objetivo
 Praticar o ciclo completo de engenharia de dados: extração, armazenamento,
 transformação, testes, automação e visualização.
@@ -22,7 +24,7 @@ transformação, testes, automação e visualização.
 - [x] Fase 3: Banco de dados e SQL
 - [x] Fase 4: Transformação com dbt
 - [ ] Fase 5: Automação e testes (feito: comando único e testes; falta: GitHub Actions)
-- [ ] Fase 6: Dashboard e documentação (feito: dashboard; falta: print/GIF no README)
+- [ ] Fase 6: Dashboard e documentação (feito: dashboard e print no README)
 
 ## Como rodar
 ```bash
