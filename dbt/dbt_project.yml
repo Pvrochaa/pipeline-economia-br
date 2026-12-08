@@ -1,0 +1,14 @@
+name: economia_br
+version: "1.0.0"
+profile: economia_br
+
+model-paths: ["models"]
+
+models:
+  economia_br:
+    staging:
+      +materialized: view   # só uma "janela" sobre o dado bruto
+      +schema: staging
+    marts:
+      +materialized: table  # resultado final, gravado no banco
+      +schema: marts

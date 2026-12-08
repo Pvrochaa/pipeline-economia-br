@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: indicadores_mensais
+    description: Selic, IPCA e dólar consolidados, uma linha por mês.
+    columns:
+      - name: mes_ref
+        description: Primeiro dia do mês de referência.
+        data_tests:
+          - unique
+          - not_null
+      - name: selic_fim_mes
+        data_tests:
+          - not_null
+      - name: ipca_mensal
+        data_tests:
+          - not_null
+      - name: dolar_medio
+        data_tests:
+          - not_null

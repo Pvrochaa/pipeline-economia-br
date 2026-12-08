@@ -1,0 +1,6 @@
+economia_br:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/economia.duckdb
