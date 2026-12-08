@@ -22,7 +22,7 @@ transformação, testes, automação e visualização.
 - [x] Fase 3: Banco de dados e SQL
 - [x] Fase 4: Transformação com dbt
 - [ ] Fase 5: Automação e testes (feito: comando único e testes; falta: GitHub Actions)
-- [ ] Fase 6: Dashboard e documentação
+- [ ] Fase 6: Dashboard e documentação (feito: dashboard; falta: print/GIF no README)
 
 ## Como rodar
 ```bash
@@ -32,6 +32,7 @@ pip install -r requirements.txt
 
 python src/pipeline.py          # extrai -> carrega no DuckDB -> transforma com dbt
 python src/consultas.py         # exemplos de consultas SQL
+streamlit run src/dashboard.py  # abre o dashboard no navegador
 pytest                          # testes automatizados
 ```
 
@@ -47,11 +48,14 @@ DuckDB: schema raw              tabelas brutas
         |  dbt (dbt/models)
         v
 staging (views) -> marts        indicadores_mensais: Selic, IPCA e dólar por mês
+        |  src/dashboard.py
+        v
+Dashboard Streamlit             cards, gráficos e filtro por ano
 ```
 
 ## Estrutura
 ```
-src/        código do pipeline (extrair, carregar, pipeline, consultas)
+src/        código do pipeline (extrair, carregar, pipeline, consultas, dashboard)
 dbt/        modelos SQL e testes de qualidade de dados
 tests/      testes automatizados em Python
 data/raw/   dados brutos baixados das APIs

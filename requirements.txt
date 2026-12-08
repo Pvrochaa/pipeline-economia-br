@@ -3,3 +3,4 @@ pandas
 duckdb
 dbt-duckdb
 pytest
+streamlit
