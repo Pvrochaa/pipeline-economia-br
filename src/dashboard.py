@@ -4,6 +4,7 @@ Uso:  streamlit run src/dashboard.py
 Lê a tabela final do dbt (main_marts.indicadores_mensais) no DuckDB.
 """
 
+from datetime import datetime
 from pathlib import Path
 
 import altair as alt
@@ -17,7 +18,8 @@ st.set_page_config(page_title="Economia BR", page_icon="📈", layout="wide")
 
 
 @st.cache_data
-def carregar_dados() -> pd.DataFrame:
+def carregar_dados(versao_do_banco: float) -> pd.DataFrame:
+    # versao_do_banco só serve para o cache renovar quando o arquivo muda
     con = duckdb.connect(str(BANCO), read_only=True)
     try:
         return con.execute(
@@ -50,7 +52,7 @@ if not BANCO.exists():
     st.error("Banco não encontrado. Rode antes: `python src/pipeline.py`")
     st.stop()
 
-dados = carregar_dados()
+dados = carregar_dados(BANCO.stat().st_mtime)
 
 # filtro de período
 anos = sorted(dados["mes_ref"].dt.year.unique())
@@ -67,6 +69,7 @@ col1.metric(
     "Selic (% a.a.)",
     f"{ultimo.selic_fim_mes:.2f}",
     f"{ultimo.selic_fim_mes - primeiro.selic_fim_mes:+.2f} p.p. no período",
+    delta_color="off",  # juro maior não é nem bom nem ruim: cor neutra
 )
 col2.metric(
     "IPCA acumulado (%)",
@@ -77,9 +80,13 @@ col3.metric(
     "Dólar médio (R$)",
     f"{ultimo.dolar_medio:.2f}",
     f"{(ultimo.dolar_medio / primeiro.dolar_medio - 1) * 100:+.1f}% no período",
-    delta_color="inverse",
+    delta_color="off",
 )
-st.caption(f"Período: {df.mes_ref.min():%m/%Y} a {df.mes_ref.max():%m/%Y}")
+atualizado = datetime.fromtimestamp(BANCO.stat().st_mtime)
+st.caption(
+    f"Período: {df.mes_ref.min():%m/%Y} a {df.mes_ref.max():%m/%Y} · "
+    f"dados atualizados em {atualizado:%d/%m/%Y %H:%M}"
+)
 
 g1, g2, g3 = st.columns(3)
 g1.altair_chart(grafico_linha(df, "selic_fim_mes", "Selic (% a.a.)", "#1f77b4"), width="stretch")

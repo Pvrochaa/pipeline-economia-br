@@ -1,5 +1,6 @@
 """Testes da extração. Não acessam a internet: a API é simulada."""
 
+from datetime import date
 from unittest.mock import Mock, patch
 
 import pandas as pd
@@ -50,3 +51,9 @@ def test_extrair_serie_propaga_erro_da_api():
 def test_todos_os_indicadores_tem_codigo_numerico():
     assert set(extrair.INDICADORES) == {"selic", "ipca", "dolar"}
     assert all(isinstance(c, int) for c in extrair.INDICADORES.values())
+
+
+def test_periodo_termina_na_data_de_hoje():
+    inicial, final = extrair.periodo(date(2026, 12, 8))
+    assert inicial == "01/01/2020"
+    assert final == "08/12/2026"
