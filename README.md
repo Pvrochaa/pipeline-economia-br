@@ -17,7 +17,7 @@ transformação, testes, automação e visualização.
 - Streamlit
 
 ## Roadmap
-- [ ] Fase 1: Fundação (repositório e ambiente)
+- [x] Fase 1: Fundação (repositório e ambiente)
 - [ ] Fase 2: Extração da API do Banco Central
 - [ ] Fase 3: Banco de dados e SQL
 - [ ] Fase 4: Transformação com dbt
