@@ -32,7 +32,7 @@ def carregar_dados(versao_do_banco: float) -> pd.DataFrame:
 def grafico_linha(df: pd.DataFrame, coluna: str, titulo: str, cor: str) -> alt.Chart:
     return (
         alt.Chart(df, title=titulo)
-        .mark_line(point=True, color=cor)
+        .mark_line(color=cor, point=alt.OverlayMarkDef(size=14, color=cor))
         .encode(
             x=alt.X("mes_ref:T", title=None, axis=alt.Axis(format="%b/%y")),
             y=alt.Y(f"{coluna}:Q", title=None, scale=alt.Scale(zero=False)),
