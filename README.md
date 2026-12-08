@@ -27,7 +27,7 @@ transformação, testes, automação e visualização.
 ## Como rodar
 ```bash
 python -m venv .venv
-.venv\Scriptsctivate          # Windows
+.venv\Scripts\activate          # Windows
 pip install -r requirements.txt
 
 python src/pipeline.py          # extrai -> carrega no DuckDB -> transforma com dbt
